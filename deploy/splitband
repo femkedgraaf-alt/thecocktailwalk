@@ -1,0 +1,56 @@
+#!/bin/bash
+# Beheer van Splitband op de server. Gebruik: sudo splitband <opdracht>
+set -euo pipefail
+ROOT=/opt/splitband ENVF=/etc/splitband.env DB=/var/lib/splitband/splitband.db BK=/var/backups/splitband
+[ "$(id -u)" = 0 ] || { echo "Gebruik: sudo splitband $*"; exit 1; }
+source "$ROOT/bron.conf" # REPO en REF
+
+gezond() { for _ in $(seq 20); do curl -fs -m 2 http://127.0.0.1:8080/health >/dev/null && return 0; sleep 0.5; done; return 1; }
+activeer() { ln -sfn "$1" "$ROOT/nieuw" && mv -Tf "$ROOT/nieuw" "$ROOT/current"; systemctl restart splitband; gezond; }
+nu() { readlink "$ROOT/current" 2>/dev/null || true; }
+zet() { # veilig één regel in het env-bestand vervangen
+  local v=${2//[$'\n\r"\\']/} tmp; tmp=$(mktemp /etc/.splitband.XXXXXX)
+  grep -v "^$1=" "$ENVF" > "$tmp" || true; printf '%s="%s"\n' "$1" "$v" >> "$tmp"; chmod 600 "$tmp"; mv "$tmp" "$ENVF"; }
+
+case "${1:-hulp}" in
+  update)
+    tmp=$(mktemp -d "$ROOT/releases/.nieuw.XXXXXX"); trap 'rm -rf "$tmp"' EXIT
+    git clone -q --depth 1 --branch "$REF" "$REPO" "$tmp"
+    sha=$(git -C "$tmp" rev-parse --short=12 HEAD); doel="$ROOT/releases/$sha"; oud=$(nu)
+    [ "$oud" = "$doel" ] && { echo "Al op de nieuwste versie ($sha)."; exit 0; }
+    chmod 755 "$tmp"
+    (cd "$tmp" && runuser -u splitband -- /opt/node/bin/node --test) >/dev/null || { echo "Tests mislukt. Er is niets gewijzigd."; exit 1; }
+    rm -rf "$doel"; mv "$tmp" "$doel"; trap - EXIT
+    [ -f "$DB" ] && "$0" backup
+    if activeer "$doel"; then
+      [ -n "$oud" ] && echo "$oud" > "$ROOT/vorige"
+      install -m 755 "$doel/deploy/splitband" /usr/local/bin/.splitband.nieuw && mv /usr/local/bin/.splitband.nieuw /usr/local/bin/splitband
+      echo "Live: $sha"; exit 0
+    fi
+    echo "Nieuwe versie start niet."
+    if [ -n "$oud" ]; then activeer "$oud" && echo "Teruggezet naar $(basename "$oud")."; fi
+    exit 1 ;;
+  terug)
+    [ -s "$ROOT/vorige" ] || { echo "Er is geen vorige versie."; exit 1; }
+    oud=$(nu); doel=$(cat "$ROOT/vorige"); activeer "$doel"; echo "$oud" > "$ROOT/vorige"; echo "Live: $(basename "$doel")" ;;
+  backup)
+    install -d -m 700 "$BK"; f="$BK/$(date +%F-%H%M%S).db"
+    sqlite3 "$DB" ".backup '$f'"; [ "$(sqlite3 "$f" 'PRAGMA integrity_check')" = ok ]
+    find "$BK" -name '*.db' -mtime +30 -delete; echo "Back-up: $f" ;;
+  winkel)
+    echo "Leeg laten = niet wijzigen. Begin met een testsleutel van Mollie (test_...)."
+    for x in "SELLER_NAME|Bedrijfsnaam" "SELLER_ADDRESS|Adres" "SELLER_KVK|KvK-nummer" "SELLER_EMAIL|E-mail voor klanten"; do
+      read -rp "${x#*|}: " v; [ -n "$v" ] && zet "${x%%|*}" "$v"; done
+    read -rsp "Mollie-sleutel (onzichtbaar): " v; echo
+    if [ -n "$v" ]; then [[ $v =~ ^(test|live)_[A-Za-z0-9]+$ ]] || { echo "Dit is geen Mollie-sleutel."; exit 1; }; zet MOLLIE_API_KEY "$v"; fi
+    systemctl restart splitband; gezond; "$0" status ;;
+  winkel-dicht) zet MOLLIE_API_KEY ""; systemctl restart splitband; gezond; echo "Bestellen staat uit." ;;
+  wachtwoord) grep '^ADMIN_TOKEN=' "$ENVF" | cut -d= -f2- | tr -d '"' ;;
+  status)
+    echo "Versie: $(basename "$(nu)")"; gezond && echo "App: werkt" || echo "App: werkt NIET (sudo splitband log)"
+    curl -fs http://127.0.0.1:8080/api/config | grep -q '"open":true' && echo "Bestellen: open" || echo "Bestellen: dicht"
+    grep -Eq '^MOLLIE_API_KEY="?test_' "$ENVF" && echo "Let op: Mollie staat in testmodus" || true
+    echo "Laatste back-up: $(ls -1 "$BK" 2>/dev/null | tail -1)" ;;
+  log) journalctl -u splitband -u caddy -n "${2:-60}" --no-pager ;;
+  *) echo "Opdrachten: status, update, terug, backup, winkel, winkel-dicht, wachtwoord, log" ;;
+esac

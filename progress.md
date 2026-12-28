@@ -9,6 +9,9 @@
 - Getest: `npm test` en een volledige klantreis in Chromium. Niet getest: echte Mollie-betaling, echte bandjesprinter.
 - Fase 8 (live) staat open: hosting, domein, KvK en Mollie zijn aan de eigenaar.
 
+- Livegang voorbereid: deploy/install.sh, deploy/splitband, smoke-test en production_runbook.md.
+- Getest op Ubuntu 24.04 met nagebootste systemd en firewall: installatie, https, update, mislukte update, terugzetten, back-up maken. Niet getest: echte VPS, publiek certificaat.
+
 ## Pending
 ### Urgent
 

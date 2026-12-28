@@ -101,7 +101,7 @@ export function createApp(env = process.env, { fetch: request = fetch } = {}) {
       <h2>Het plan</h2><p>De tijden zijn een hulpmiddel, geen voorspelling of trainingsadvies. Het reglement van de organisatie gaat altijd voor.</p>`),
     '/privacy': () => doc('Privacy', `<p>Verantwoordelijke: ${S('name')}, ${S('email')}.</p>
       <h2>De planner</h2><p>Je plan blijft in je eigen browser. We plaatsen geen trackingcookies en gebruiken geen analytics. De inhoud van een deellink wordt niet naar onze server gestuurd.</p>
-      <h2>Een bestelling</h2><p>We bewaren je naam, adres, e-mailadres, racedatum en plan om de bestelling uit te voeren. Mollie verwerkt je betaling en de postbezorger krijgt je adres. Gegevens die de Belastingdienst vereist bewaren we zeven jaar. Overige contactgegevens wissen we zodra ze niet meer nodig zijn.</p>
+      <h2>Een bestelling</h2><p>We bewaren je naam, adres, e-mailadres, racedatum en plan om de bestelling uit te voeren. Mollie verwerkt je betaling en de postbezorger krijgt je adres. Gegevens die de Belastingdienst vereist bewaren we zeven jaar. Overige contactgegevens wissen we zodra ze niet meer nodig zijn. Uit onze back-ups verdwijnen ze na 30 dagen.</p>
       <h2>Je rechten</h2><p>Mail ons om je gegevens in te zien, te verbeteren of te laten wissen. Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens.</p>`),
   };
 
@@ -218,6 +218,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (env.ENV === 'production' && (env.ADMIN_TOKEN || '').length < 20) throw new Error('ADMIN_TOKEN moet in productie minstens 20 tekens hebben');
   await mkdir(path.dirname(env.DB_PATH), { recursive: true });
   const app = createApp(env), port = Number(env.PORT || 8080);
-  app.server.listen(port, () => console.log(`Splitband op poort ${port}; bestellen ${app.open ? (app.demo ? 'open (demo)' : 'open') : 'dicht'}`));
+  app.server.listen(port, process.env.HOST, () => console.log(`Splitband op poort ${port}; bestellen ${app.open ? (app.demo ? 'open (demo)' : 'open') : 'dicht'}`));
   process.on('SIGTERM', () => app.server.close(() => process.exit(0)));
 }
