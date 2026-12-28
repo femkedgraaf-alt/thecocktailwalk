@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Splitband</title>
+<meta name="claude:search" content="Nederlandse planner voor duo's in fitnessraces: kies een doeltijd, verdeel de acht stations en zie het plan meteen op een polsbandje. Fel blauw met roze. Ook: hyrox doubles planner, pace band, splits calculator.">
+<meta name="description" content="Gratis planner voor HYROX doubles: verdeel de acht stations, bereken jullie tussentijden en zet het plan op een waterbestendig polsbandje.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232039d6'/><rect y='11' width='16' height='10' fill='%23fff'/><rect x='16' y='11' width='16' height='10' fill='%23ff8fc0'/></svg>">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="band.css">
+</head><body class="plan">
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><a class="logo" href="#">Splitband</a><a href="#bestel">Bandjes bestellen</a></div>
+    <h1>Jullie doubles-plan om je pols</h1>
+    <p>Wie doet wat, wanneer wissel je en hoe laat moet je waar zijn. Stel het hier samen in, gratis. Neem het op de racedag mee op een bandje.</p>
+    <div class="who"><div class="seg" id="who" role="group" aria-label="Wiens bandje"></div></div>
+  </div>
+  <div class="strap" id="strap" tabindex="0" role="region" aria-label="Voorbeeld van het bandje"></div>
+  <div class="wrap">
+    <div class="controls">
+      <label class="w" for="goal">Doeltijd <output id="goal-o"></output><input type="range" id="goal" min="3000" max="9000" step="60"></label>
+      <label class="w" for="rox">Tijd in de roxzone <output id="rox-o"></output><input type="range" id="rox" min="120" max="900" step="15"></label>
+      <label class="w" for="pace0"><span id="pace0-l"></span> <output id="pace0-o"></output><input type="range" id="pace0" min="180" max="540" step="5"></label>
+      <label class="w" for="pace1"><span id="pace1-l"></span> <output id="pace1-o"></output><input type="range" id="pace1" min="180" max="540" step="5"></label>
+      <label for="name0">Naam partner 1<input type="text" id="name0" maxlength="12" autocomplete="off"></label>
+      <label for="name1">Naam partner 2<input type="text" id="name1" maxlength="12" autocomplete="off"></label>
+      <label class="w" for="division">Divisie (Open)<select id="division"></select></label>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
+</header>
+
+<main>
+<section class="wrap" id="verdeel">
+  <div class="split"><div><h2>Verdeel de acht stations</h2><p>Rennen doe je samen, het stationswerk verdeel je vrij. Schuif en kies in hoeveel beurten je wisselt.</p></div>
+  <div class="presets"><button class="ghost" data-p="gelijk">Alles gelijk</button><button class="ghost" data-p="kracht" id="p-kracht"></button><button class="ghost" id="undo" disabled>Ongedaan maken</button></div></div>
+  <div class="balance" id="balance"></div>
+  <div id="stations"></div>
+  <div class="presets" style="margin-top:22px" id="share-row"><button class="ghost" id="copy">Kopieer link voor je partner</button><button class="ghost" id="printbtn">Print gratis op papier</button></div>
+  <p id="copied" role="status"></p>
+</section>
+
+<section class="order" id="bestel"><div class="wrap cols">
+  <div>
+    <h2>Neem het mee de vloer op</h2>
+    <p class="price" id="price"></p><p>Voor vier bandjes, inclusief verzending in Nederland en België.</p>
+    <ul><li>Voor allebei een bandje en een reserve</li><li>Waterbestendig materiaal van 25 mm breed</li><li>Zelfklevende sluiting, plakt op zichzelf en niet op je huid</li><li>Precies het plan dat je hierboven ziet</li></ul>
+  </div>
+  <div>
+    <p id="closed" class="msg" hidden></p>
+    <form class="pay" id="form" hidden>
+      <fieldset><legend>Kleur</legend><label><input type="radio" name="color" value="roze" id="c-roze"><span class="sw" style="background:var(--roze)"></span>Roze</label><label><input type="radio" name="color" value="geel" id="c-geel"><span class="sw" style="background:var(--geel)"></span>Geel</label></fieldset>
+      <label class="h">Racedatum<input type="date" id="race" name="race" required></label>
+      <label class="h">E-mail<input type="email" id="email" name="email" required maxlength="120" autocomplete="email"></label>
+      <label>Naam<input id="fullname" name="name" required maxlength="80" autocomplete="name"></label>
+      <label>Straat en huisnummer<input id="street" name="street" required maxlength="100" autocomplete="street-address"></label>
+      <label class="s">Postcode<input id="postcode" name="postcode" required maxlength="7" autocomplete="postal-code"></label>
+      <label class="l">Plaats<input id="city" name="city" required maxlength="60" autocomplete="address-level2"></label>
+      <label>Land<select id="country" name="country"><option value="NL">Nederland</option><option value="BE">België</option></select></label>
+      <label class="check"><input type="checkbox" id="agree" name="agree" required><span>Ik heb het plan gecontroleerd. De bandjes worden op maat gemaakt, dus ik kan ze niet retourneren omdat ik me bedenk.</span></label>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="cta" id="submit">Bestellen en betalen</button>
+    </form>
+  </div>
+</div></section>
+
+<section class="wrap">
+  <h2>Goed om te weten</h2><div style="margin-top:22px">
+  <details open><summary>Hoe rekent de planner?</summary><p>Van je doeltijd gaan acht kilometer hardlopen (op het tempo van de langzaamste) en jullie tijd in de roxzone af. De rest verdelen we over de stations, naar verhouding van gepubliceerde gemiddelde stationstijden uit de Open-divisie. Het is dus een plan om op te mikken, geen voorspelling. Verschillen in snelheid tussen jullie twee per station rekenen we niet mee.</p></details>
+  <details><summary>Mag ik dit bandje dragen tijdens HYROX?</summary><p>Volgens meerdere samenvattingen van het reglement voor 2026/27 staan polsbandjes op de lijst met toegestane uitrusting. Wij hebben dat niet bij de organisatie laten bevestigen. Controleer het actuele reglement of vraag het de Race Director. Houd het officiële polsbandje van de organisatie altijd zichtbaar.</p></details>
+  <details><summary>Wat betekenen de tijden op het bandje?</summary><p>Dat is de totale racetijd waarop je klaar wilt zijn met dat station. Groot staat wat jij doet, daaronder je beurten.</p></details>
+  <details><summary>Klopt het gewicht?</summary><p>De gewichten zijn die van seizoen 2026/27 voor Open doubles, zoals vermeld door meerdere raceblogs. Het officiële reglement gaat altijd voor.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><nav id="legal" hidden><a href="/voorwaarden">Voorwaarden</a><a href="/privacy">Privacy</a></nav><p>Splitband is onafhankelijk en niet verbonden aan of goedgekeurd door HYROX. HYROX is een merk van de betreffende eigenaar.</p></div></footer>
+<div id="print"></div>
+<script type="module" src="app.js"></script>
+</body></html>

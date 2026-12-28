@@ -1,0 +1,12 @@
+{
+  "name": "splitband",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "demo": "ENV=development DEMO=1 ADMIN_TOKEN=demo node server.js",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,13 @@
+/* 1u = 1 mm: 254 × 25 mm, het formaat van de geplande thermische polsbandjes. */
+.band{--u:1mm;display:flex;width:calc(var(--u)*254);height:calc(var(--u)*25);background:#ff8fc0;color:#12143a;font-family:Archivo,sans-serif;font-stretch:70%;line-height:1;border-radius:calc(var(--u)*2.5);overflow:hidden;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact;text-align:left}
+.band.geel{background:#ffdf3d}
+.band>div{flex:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--u)*2.2) calc(var(--u)*1.4);white-space:nowrap;overflow:hidden}
+.band .b-head{width:calc(var(--u)*28);font-size:calc(var(--u)*3.6);font-weight:600;padding-left:calc(var(--u)*3)}
+.band .b-head b{font-size:calc(var(--u)*5);font-weight:850;font-stretch:62%}
+.band .b-cell{width:calc(var(--u)*23.5);border-left:calc(var(--u)*.3) solid #12143a;font-size:calc(var(--u)*3.3)}
+.band .b-cell span{font-weight:600}
+.band .b-cell b{font-size:calc(var(--u)*6.2);font-weight:850}
+.band .b-cell i{font-style:normal;font-size:calc(var(--u)*2.7);font-weight:600;font-stretch:62%}
+.band .b-cell em{font-style:normal;font-weight:750;font-size:calc(var(--u)*4.4);font-stretch:80%;font-variant-numeric:tabular-nums}
+.band .rust b{opacity:.55;font-weight:600}
+.band .b-tail{flex:1 1 0!important;border-left:calc(var(--u)*.3) dashed #12143a;background:repeating-linear-gradient(-45deg,#12143a22 0 calc(var(--u)*.7),transparent 0 calc(var(--u)*2.4))}
