@@ -1,0 +1,66 @@
+++ for f in server.js public/*.js test/*.js
+++ node --check server.js
+++ echo ok server.js
+ok server.js
+++ for f in server.js public/*.js test/*.js
+++ node --check public/app.js
+++ echo ok public/app.js
+ok public/app.js
+++ for f in server.js public/*.js test/*.js
+++ node --check public/engine.js
+++ echo ok public/engine.js
+ok public/engine.js
+++ for f in server.js public/*.js test/*.js
+++ node --check test/engine.test.js
+++ echo ok test/engine.test.js
+ok test/engine.test.js
+++ for f in server.js public/*.js test/*.js
+++ node --check test/server.test.js
+++ echo ok test/server.test.js
+ok test/server.test.js
+++ grep -E '^(not )?ok|^# (pass|fail)'
+++ npm test
+ok 1 - laatste klokstand is exact de doeltijd, in elke divisie
+ok 2 - langzaamste loper bepaalt het tempo
+ok 3 - beurten tellen altijd op tot het totaal
+ok 4 - station helemaal bij één partner: ander rust
+ok 5 - onhaalbaar doel wordt gemeld en geeft geen onzintijden
+ok 6 - gewoon plan krijgt geen waarschuwing
+ok 7 - deellink gaat heen en terug, ook met accenten
+ok 8 - ongeldige plannen worden geweigerd
+ok 9 - namen: html wordt ontsnapt, lengte begrensd
+ok 10 - fmt
+ok 11 - zonder betaalsleutel of verkopersgegevens is bestellen dicht
+ok 12 - demo: bestellen, betalen, printen, verzenden, wissen
+ok 13 - Mollie: status komt van de API, niet uit de webhook
+ok 14 - Mollie-storing: nette fout en geen bestelling
+ok 15 - ongeldige bestellingen worden geweigerd
+ok 16 - geen bestanden buiten public, wel robots en health
+ok 17 - te veel bestellingen wordt afgeremd
+# pass 17
+# fail 0
+++ git grep -nIE '(live|test)_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{20,}' -- ':!.ship/baseline'
+++ echo 'geen geheimen gevonden (regex-scan, geen gitleaks)'
+geen geheimen gevonden (regex-scan, geen gitleaks)
+++ grep Error
+++ ENV=production
+++ ADMIN_TOKEN=kort
+++ node server.js
+  if (env.ENV === 'production' && (env.ADMIN_TOKEN || '').length < 20) throw new Error('ADMIN_TOKEN moet in productie minstens 20 tekens hebben');
+Error: ADMIN_TOKEN moet in productie minstens 20 tekens hebben
+++ sleep 1
+++ ENV=production
+++ DEMO=1
+++ ADMIN_TOKEN=aaaaaaaaaaaaaaaaaaaaaaaa
+++ PORT=8098
+++ DB_PATH=/tmp/claude-0/s/858220379579/scratchpad/p.db
+++ timeout 3 node server.js
+Splitband op poort 8098; bestellen dicht
+++ curl -s localhost:8098/api/config
+{"open":false,"price":995,"demo":false,"minRace":"2027-01-04"}++ echo
+
+++ curl -s localhost:8098/health
+{"ok":true}++ echo
+
+++ set +x
+[1]+  Exit 124                ENV=production DEMO=1 ADMIN_TOKEN=aaaaaaaaaaaaaaaaaaaaaaaa PORT=8098 DB_PATH=$S/p.db timeout 3 node server.js 2> /dev/null
