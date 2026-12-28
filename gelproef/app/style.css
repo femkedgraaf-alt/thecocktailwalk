@@ -99,3 +99,9 @@ dialog::backdrop{background:rgb(59 12 47/.65)}
 section{padding:40px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.link{display:inline-grid;place-items:center;text-decoration:none}
+.tijden{border-collapse:collapse;width:100%;max-width:760px}
+.tijden th,.tijden td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid color-mix(in srgb,var(--lijn) 30%,transparent);vertical-align:bottom}
+.tijden td,.tijden tbody th{font:850 22px/1.2 Anybody,Impact,sans-serif}
+@media(max-width:600px){.tijden thead{font-size:14px}}
+main ul+p{margin-top:16px}

@@ -72,6 +72,18 @@ try {
   await p.emulateMedia({ colorScheme: "dark" });
   await foto("donker");
 
+  const w = await (await browser.newContext({ locale: "nl-NL", viewport: { width: 360, height: 800 } })).newPage();
+  w.setDefaultTimeout(5000);
+  w.on("pageerror", (e) => fouten.push(e.message));
+  await w.route(/fonts\./, (x) => x.abort());
+  await w.goto(`http://localhost:${poort}/gels-marathon-rotterdam.html`);
+  assert.ok(await w.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "racepagina loopt uit");
+  if (map) await w.screenshot({ path: `${map}/race-mobiel.png`, fullPage: true });
+  await w.setViewportSize({ width: 1280, height: 900 });
+  if (map) await w.screenshot({ path: `${map}/race.png`, fullPage: true });
+  await w.click("header .knop");
+  await w.locator("#plan-titel", { hasText: "Marathon Rotterdam" }).waitFor();
+
   // Synchronisatie: een score van vóór de verbinding blijft, en die van een ander apparaat komt erbij.
   const q = await (await browser.newContext({ locale: "nl-NL" })).newPage();
   q.setDefaultTimeout(5000);

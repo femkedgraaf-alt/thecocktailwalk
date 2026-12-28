@@ -17,6 +17,9 @@ const STANDAARD = {
 };
 let data = opslag.lees();
 let inst = { ...STANDAARD, ...data.instellingen };
+// Wie via een racepagina binnenkomt en nog niets heeft bewaard, start met die race.
+const viaLink = RACES.find((r) => r.id === new URLSearchParams(location.search).get("race"));
+if (viaLink && !data.instellingen && !data.logs.length) inst = { ...inst, race: viaLink.id, datum: viaLink.datum, km: viaLink.km, minuten: viaLink.km > 30 ? 255 : 120 };
 let open = null; // week die in het scorevenster staat
 let beeld;
 // Wat is gewijzigd voordat de synchronisatie er was; dat wint van de oudere stand.

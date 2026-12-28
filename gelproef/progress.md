@@ -9,6 +9,9 @@
 - Rekenkern met unittests, hoofdroute en synchronisatie met een browsertest.
 - Staat als privé-artifact klaar om te proberen. Fase 8 (openbaar) is open: domein en livegang vragen akkoord van de eigenaar.
 
+## 2026-12-28: racepagina's en online verdienmodel
+- Pagina's voor de CPC Loop en Rotterdam, gemaakt uit de rekenkern. Proeverijen geschrapt uit het geldplan.
+
 ## Pending
 ### Urgent
 - Productwaarden controleren op de verpakking.
