@@ -1,0 +1,133 @@
+project: gelproef
+type: lite
+current_phase: 3
+pipeline_status: building
+updated: '2026-12-28'
+run_id: null
+mode: standard
+last_completed_phase: 0
+context:
+  policy: .ship/context-policy.yml
+  last_pack: null
+handoffs: {}
+template_provenance:
+  plugin_version: 0.10.5
+  scaffolded: '2026-12-28'
+  baseline_dir: .ship/baseline/0.10.5
+phases:
+  0_idea:
+    status: done
+    gate_passed: true
+    commit_sha: 002f05410886d9a4e69ca6bf8359e6581f06462d
+    checked_at: '2026-12-28T14:19:00Z'
+  1_research:
+    status: todo
+    gate_passed: false
+    commit_sha: null
+    checked_at: null
+    judge:
+      score: null
+      threshold: 80
+    checks:
+      oss_verdict: null
+  2_spec:
+    status: todo
+    gate_passed: false
+    commit_sha: null
+    checked_at: null
+    judge:
+      score: null
+      threshold: 80
+    checks:
+      acceptance_machine_checkable: null
+  3_build:
+    status: todo
+    gate_passed: false
+    commit_sha: null
+    checked_at: null
+    checks:
+      build: pass
+      tests: pass
+      lint: pass
+      secret_scan: pass
+      envs_wired: pass
+  4_qa:
+    status: todo
+    gate_passed: false
+    commit_sha: null
+    checked_at: null
+    judge:
+      score: null
+      threshold: 80
+    qa:
+      execution_status: not_run
+      panel_verified: null
+      findings_count: null
+  5_fix:
+    status: todo
+    gate_passed: false
+    commit_sha: null
+    checked_at: null
+    fix:
+      verified_critical: null
+      verified_major: null
+      required_tests_green: null
+      quality_clean: null
+  6_prod_prep:
+    status: todo
+    gate_passed: false
+    commit_sha: null
+    checked_at: null
+    checks:
+      runbook: null
+      ci_generated: null
+      backup_plan: null
+  7_provision:
+    status: todo
+    gate_passed: false
+    commit_sha: null
+    checked_at: null
+    checks:
+      ssh_key_only: null
+      firewall: null
+      services: null
+      timers: null
+      backup_restore_test: null
+      staging_reachable: null
+  8_deploy:
+    status: todo
+    gate_passed: false
+    commit_sha: null
+    checked_at: null
+    checks:
+      artifact_equal: null
+      staging_smoke: null
+      prod_smoke: null
+      rollback_point: null
+      deploy_log: null
+  9_monitor:
+    status: todo
+    gate_passed: false
+    checks:
+      alert_fires: null
+      error_review: null
+      metrics_tracked: null
+      backup_ok: null
+      docs_updated: null
+      next_queued: null
+signoffs:
+- phase: 0
+  item: 'Keuzes gedelegeerd door de eigenaar: "alles mag jij bedenken". Tekst nog
+    niet door de eigenaar nagelezen.'
+  date: '2026-12-28'
+prod:
+  url: null
+  staging_url: null
+  last_deploy: null
+  artifact: null
+  promotion_record: null
+  rollback_point: null
+signals:
+  deploy_frequency: null
+  change_fail_rate: null
+  recovery_time: null
