@@ -1,0 +1,14 @@
+{
+  "name": "klusprijsje",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js",
+    "stats": "node scripts/stats.js",
+    "backup": "node scripts/backup.js"
+  }
+}
