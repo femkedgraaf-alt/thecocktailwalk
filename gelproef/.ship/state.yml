@@ -1,11 +1,11 @@
 project: gelproef
 type: lite
-current_phase: 3
+current_phase: 8
 pipeline_status: building
 updated: '2026-12-28'
 run_id: null
 mode: standard
-last_completed_phase: 0
+last_completed_phase: 3
 context:
   policy: .ship/context-policy.yml
   last_pack: null
@@ -41,10 +41,10 @@ phases:
     checks:
       acceptance_machine_checkable: null
   3_build:
-    status: todo
-    gate_passed: false
-    commit_sha: null
-    checked_at: null
+    status: done
+    gate_passed: true
+    commit_sha: ffe3db39dcbe1479be198002ce7f67f326180eb3
+    checked_at: '2026-12-28T14:19:00Z'
     checks:
       build: pass
       tests: pass
